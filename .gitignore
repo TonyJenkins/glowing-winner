@@ -1,0 +1,6 @@
+# RevealJS framework files (downloaded locally)
+reveal.js/
+
+# Temporary files
+/tmp/
+*.log

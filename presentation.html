@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Copilot for Python Development</title>
+    
+    <!-- RevealJS CSS -->
+    <link rel="stylesheet" href="reveal.js/dist/reset.css">
+    <link rel="stylesheet" href="reveal.js/dist/reveal.css">
+    <link rel="stylesheet" href="reveal.js/dist/theme/black.css">
+    
+    <!-- Syntax highlighting -->
+    <link rel="stylesheet" href="reveal.js/plugin/highlight/monokai.css">
+    
+    <!-- Custom purple theme -->
+    <style>
+        :root {
+            --r-background-color: #1a0a2e;
+            --r-main-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --r-main-color: #f0e6ff;
+            --r-heading-color: #c77dff;
+            --r-link-color: #9d4edd;
+            --r-link-color-hover: #c77dff;
+            --r-selection-background-color: #7209b7;
+        }
+        
+        .reveal {
+            background: linear-gradient(135deg, #1a0a2e 0%, #240046 50%, #3c096c 100%);
+        }
+        
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: #c77dff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .reveal section {
+            color: #f0e6ff;
+        }
+        
+        .reveal .slide-background {
+            background: linear-gradient(135deg, #1a0a2e 0%, #240046 50%, #3c096c 100%);
+        }
+        
+        .reveal code {
+            background-color: #240046;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #c77dff;
+        }
+        
+        .reveal pre code {
+            background-color: #240046;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #7209b7;
+        }
+        
+        .reveal ul li, .reveal ol li {
+            margin-bottom: 0.5em;
+        }
+        
+        .reveal strong {
+            color: #e0aaff;
+        }
+        
+        .highlight {
+            color: #c77dff;
+            font-weight: bold;
+        }
+        
+        .tip-box {
+            background-color: rgba(114, 9, 183, 0.3);
+            border-left: 5px solid #c77dff;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box {
+            background-color: rgba(183, 9, 114, 0.3);
+            border-left: 5px solid #ff6b9d;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- Slide 1: Title -->
+            <section>
+                <h1>GitHub Copilot</h1>
+                <h2>for Python Development</h2>
+                <p style="margin-top: 50px;">A Guide for First-Year Students</p>
+                <p style="font-size: 0.8em; margin-top: 30px;">Press <span class="highlight">Space</span> or <span class="highlight">→</span> to navigate</p>
+            </section>
+
+            <!-- Slide 2: Introduction to GitHub Copilot -->
+            <section>
+                <h2>What is GitHub Copilot?</h2>
+                <ul>
+                    <li>🤖 AI-powered coding assistant</li>
+                    <li>💡 Suggests code completions as you type</li>
+                    <li>🎓 Trained on billions of lines of public code</li>
+                    <li>⚡ Works directly in your code editor</li>
+                    <li>🐍 Excellent support for Python</li>
+                </ul>
+                <div class="tip-box" style="margin-top: 30px;">
+                    <strong>Did you know?</strong> GitHub Copilot is free for verified students!
+                </div>
+            </section>
+
+            <!-- Slide 3: How GitHub Copilot Works -->
+            <section>
+                <h2>How Does It Work?</h2>
+                <div style="text-align: left; margin: 30px;">
+                    <ol>
+                        <li><strong>You write:</strong> Comments or start typing code</li>
+                        <li><strong>Copilot analyzes:</strong> Your context and intent</li>
+                        <li><strong>AI suggests:</strong> Relevant code completions</li>
+                        <li><strong>You decide:</strong> Accept, modify, or reject suggestions</li>
+                    </ol>
+                </div>
+                <div class="tip-box" style="margin-top: 30px;">
+                    <strong>Key Insight:</strong> Copilot is a tool to help you code faster, not a replacement for learning!
+                </div>
+            </section>
+
+            <!-- Slide 4: Setting Up Copilot for Python -->
+            <section>
+                <h2>Setting Up Copilot</h2>
+                <h3 style="font-size: 0.9em; margin-top: 40px;">Installation Steps:</h3>
+                <ol style="font-size: 0.85em;">
+                    <li>Install <strong>VS Code</strong> or <strong>PyCharm</strong></li>
+                    <li>Sign up for <strong>GitHub Student Developer Pack</strong></li>
+                    <li>Install the <strong>GitHub Copilot extension</strong></li>
+                    <li>Sign in with your GitHub account</li>
+                    <li>Start coding! 🎉</li>
+                </ol>
+                <div style="margin-top: 30px; font-size: 0.8em;">
+                    <p><span class="highlight">Pro Tip:</span> Make sure Python extension is also installed in your editor</p>
+                </div>
+            </section>
+
+            <!-- Slide 5: Writing Python Functions with Copilot -->
+            <section>
+                <h2>Writing Functions with Copilot</h2>
+                <p style="font-size: 0.85em;">Start with a descriptive comment:</p>
+                <pre><code class="language-python" data-trim data-line-numbers>
+# Function to calculate the factorial of a number
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+                </code></pre>
+                <div class="tip-box" style="margin-top: 20px; font-size: 0.85em;">
+                    <strong>Best Practice:</strong> Write clear comments describing what you want - Copilot understands natural language!
+                </div>
+            </section>
+
+            <!-- Slide 6: Code Completion Examples -->
+            <section>
+                <h2>Real-World Examples</h2>
+                <p style="font-size: 0.85em;">Data processing with pandas:</p>
+                <pre><code class="language-python" data-trim data-line-numbers>
+# Read CSV file and calculate average age by gender
+import pandas as pd
+
+df = pd.read_csv('students.csv')
+average_age = df.groupby('gender')['age'].mean()
+print(average_age)
+                </code></pre>
+                <p style="font-size: 0.8em; margin-top: 20px;">Copilot can suggest entire code blocks based on your comments!</p>
+            </section>
+
+            <!-- Slide 7: Writing Tests with Copilot -->
+            <section>
+                <h2>Writing Tests with Copilot</h2>
+                <p style="font-size: 0.85em;">Copilot excels at generating unit tests:</p>
+                <pre><code class="language-python" data-trim data-line-numbers>
+import unittest
+
+class TestFactorial(unittest.TestCase):
+    # Test factorial of 0
+    def test_factorial_zero(self):
+        self.assertEqual(factorial(0), 1)
+    
+    # Test factorial of positive number
+    def test_factorial_positive(self):
+        self.assertEqual(factorial(5), 120)
+                </code></pre>
+                <p style="font-size: 0.8em; margin-top: 20px;"><span class="highlight">Tip:</span> Let Copilot help you write comprehensive test cases!</p>
+            </section>
+
+            <!-- Slide 8: Best Practices -->
+            <section>
+                <h2>Best Practices</h2>
+                <ul style="font-size: 0.9em;">
+                    <li>✅ <strong>Write clear comments</strong> describing your intent</li>
+                    <li>✅ <strong>Review suggestions</strong> before accepting</li>
+                    <li>✅ <strong>Understand the code</strong> - don't just copy blindly</li>
+                    <li>✅ <strong>Use meaningful variable names</strong></li>
+                    <li>✅ <strong>Test your code</strong> - AI can make mistakes</li>
+                    <li>✅ <strong>Learn from suggestions</strong> - study patterns</li>
+                </ul>
+            </section>
+
+            <!-- Slide 9: Common Pitfalls to Avoid -->
+            <section>
+                <h2>Common Pitfalls to Avoid</h2>
+                <div class="warning-box">
+                    <ul style="font-size: 0.85em; text-align: left;">
+                        <li>❌ Accepting code you don't understand</li>
+                        <li>❌ Not testing Copilot-generated code</li>
+                        <li>❌ Relying on it for learning basic concepts</li>
+                        <li>❌ Ignoring security implications</li>
+                        <li>❌ Assuming suggestions are always correct</li>
+                    </ul>
+                </div>
+                <p style="font-size: 0.85em; margin-top: 30px;"><strong>Remember:</strong> Copilot is your assistant, not your teacher!</p>
+            </section>
+
+            <!-- Slide 10: Tips for Students -->
+            <section>
+                <h2>Tips for Students</h2>
+                <div style="font-size: 0.85em; text-align: left;">
+                    <div class="tip-box">
+                        <strong>🎯 Use Copilot to:</strong>
+                        <ul>
+                            <li>Speed up repetitive coding tasks</li>
+                            <li>Explore different approaches to problems</li>
+                            <li>Learn new libraries and syntax</li>
+                            <li>Generate boilerplate code quickly</li>
+                        </ul>
+                    </div>
+                    <div class="warning-box" style="margin-top: 20px;">
+                        <strong>⚠️ Academic Integrity:</strong>
+                        <ul>
+                            <li>Check your institution's policy on AI tools</li>
+                            <li>Always understand and be able to explain your code</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 11: Resources and Learning More -->
+            <section>
+                <h2>Resources & Learning More</h2>
+                <ul style="font-size: 0.85em;">
+                    <li>📚 <strong>GitHub Docs:</strong> docs.github.com/copilot</li>
+                    <li>🎓 <strong>Student Pack:</strong> education.github.com</li>
+                    <li>💻 <strong>Practice:</strong> Try Copilot on personal projects</li>
+                    <li>🌐 <strong>Community:</strong> Join GitHub Community forums</li>
+                    <li>📖 <strong>Python Docs:</strong> docs.python.org</li>
+                </ul>
+                <div class="tip-box" style="margin-top: 30px; font-size: 0.85em;">
+                    <strong>Next Steps:</strong> Start with small projects and gradually increase complexity as you learn!
+                </div>
+            </section>
+
+            <!-- Slide 12: Q&A/Summary -->
+            <section>
+                <h2>Summary</h2>
+                <div style="font-size: 0.85em; text-align: left; margin: 30px;">
+                    <p>✨ <strong>GitHub Copilot is a powerful AI assistant</strong> that can accelerate your Python development</p>
+                    <p>🧠 <strong>Always understand the code</strong> you write - use Copilot as a learning tool</p>
+                    <p>🔍 <strong>Review, test, and verify</strong> all suggestions before using them</p>
+                    <p>📈 <strong>Practice and experiment</strong> to get the most out of Copilot</p>
+                </div>
+                <h2 style="margin-top: 50px;">Questions?</h2>
+                <p style="font-size: 0.8em; margin-top: 30px;">Happy Coding! 🐍✨</p>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- RevealJS Scripts -->
+    <script src="reveal.js/dist/reveal.js"></script>
+    <script src="reveal.js/plugin/notes/notes.js"></script>
+    <script src="reveal.js/plugin/markdown/markdown.js"></script>
+    <script src="reveal.js/plugin/highlight/highlight.js"></script>
+
+    <script>
+        // Initialize RevealJS
+        Reveal.initialize({
+            hash: true,
+            center: true,
+            slideNumber: true,
+            transition: 'slide',
+            plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ],
+            // Purple theme configuration
+            backgroundTransition: 'fade'
+        });
+    </script>
+</body>
+</html>
